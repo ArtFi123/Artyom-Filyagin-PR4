@@ -3,6 +3,7 @@ package spentcalories
 import (
 	"fmt"
 	"log"
+	"math"
 	"strconv"
 	"strings"
 	"time"
@@ -30,6 +31,12 @@ func parseTraining(data string) (int, string, time.Duration, error) {
 	if err != nil {
 		return 0, "", 0, err
 	}
+	if num <= 0 {
+		return 0, "", 0, fmt.Errorf("кол-во шагов должно быть больше нуля")
+	}
+	if duration <= 0 {
+		return 0, "", 0, fmt.Errorf("продолжительность должна быть больше нуля")
+	}
 	activ := info[1]
 	return num, activ, duration, nil
 }
@@ -45,7 +52,7 @@ func distance(steps int, height float64) float64 {
 	}
 	step := height * stepLengthCoefficient
 	count := (float64(steps) * step) / float64(mInKm)
-	return count
+	return math.Round(count*100) / 100
 }
 
 func meanSpeed(steps int, height float64, duration time.Duration) float64 {
@@ -70,8 +77,8 @@ func TrainingInfo(data string, weight, height float64) (string, error) {
 	if weight <= 0 {
 		return "", fmt.Errorf("Значение веса должно быть больше нуля")
 	}
-	if weight <= 0 {
-		return "", fmt.Errorf("Значение роста быть больше нуля")
+	if height <= 0 {
+		return "", fmt.Errorf("Значение роста должно быть больше нуля")
 	}
 	step, activ, duration, err := parseTraining(data)
 
