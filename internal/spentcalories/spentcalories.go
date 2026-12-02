@@ -3,7 +3,6 @@ package spentcalories
 import (
 	"fmt"
 	"log"
-	"math"
 	"strconv"
 	"strings"
 	"time"
@@ -52,7 +51,7 @@ func distance(steps int, height float64) float64 {
 	}
 	step := height * stepLengthCoefficient
 	count := (float64(steps) * step) / float64(mInKm)
-	return math.Round(count*100) / 100
+	return count
 }
 
 func meanSpeed(steps int, height float64, duration time.Duration) float64 {
